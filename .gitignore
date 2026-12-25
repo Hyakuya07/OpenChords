@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.apk
+# Too large for git: scripts/get-models.sh downloads and verifies it
+public/models/htdemucs_6s.onnx
+# Derived from copyrighted recordings
+tests/reference/
+*.guitarguide
