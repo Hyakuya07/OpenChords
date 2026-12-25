@@ -4,7 +4,7 @@ import Delete from "@mui/icons-material/DeleteOutlined";
 import Download from "@mui/icons-material/Download";
 import FolderOpen from "@mui/icons-material/FolderOpen";
 import { Box, Button, Card, CardActionArea, Chip, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, IconButton, LinearProgress, Stack, Typography } from "@mui/material";
-import { keyName } from "../analysis/music";
+import { keyName, type Key } from "../analysis/music";
 import { EXTENSION } from "../bundle";
 import { addSong, loadSongs, removeSong, retry, saveForPhone, useLibrary, type Work } from "../library";
 import { isPhone } from "../native";
@@ -24,9 +24,11 @@ export function Library() {
     <Box onDragOver={e => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
       onDrop={e => { e.preventDefault(); setOver(false); take(e.dataTransfer.files); }}
       sx={{ outline: over ? "3px dashed" : "none", outlineColor: "primary.main", outlineOffset: 8, borderRadius: 1 }}>
-      <Typography color="textSecondary" sx={{ maxWidth: "36rem", mb: 2 }}>
-        {isPhone ? `Load songs you prepared with Guitar Guide on your computer: use "Save for phone" there, copy the ${EXTENSION} files to this phone, then choose them here.`
-          : "Add a song you love. You get its chords, strumming and tab, and a jam track that listens to you play. Everything stays on this device."}
+      <Typography variant="h3" component="h2" sx={{ mt: { xs: 1, md: 3 }, fontSize: { xs: "1.9rem", md: "2.6rem" }, maxWidth: "18ch" }}>
+        {isPhone ? "Pick a song and play" : "Learn the songs you love"}
+      </Typography>
+      <Typography color="textSecondary" sx={{ maxWidth: "36rem", mt: 1, mb: 2.5 }}>
+        Chords, strumming and tab from the real recording, with a jam track that listens to you play. Everything stays on this device.
       </Typography>
       <input ref={input} hidden multiple type="file" accept={isPhone ? undefined : `audio/*,.mp3,.m4a,.wav,.flac,.ogg,${EXTENSION}`}
         onChange={e => { take(e.target.files); e.target.value = ""; }} />
@@ -34,6 +36,7 @@ export function Library() {
         {isPhone ? "Load songs" : "Add songs"}
       </Button>
       {loading && <Box sx={{ mt: 2 }}><Typography variant="body2" color="textSecondary">Loading {loading}</Typography><LinearProgress sx={{ mt: 0.5 }} /></Box>}
+      {songs?.length === 0 && !loading && <FirstSteps />}
       <Stack spacing={1.5} sx={{ mt: 3 }}>
         {songs?.map(s => <Row key={s.id} song={s} work={work?.id === s.id ? work : null} onDelete={() => setDoomed(s)} />)}
       </Stack>
@@ -49,10 +52,36 @@ export function Library() {
   );
 }
 
+/** The key, as the note you would write in a chord chart. */
+function KeyBadge({ k }: { k: Key }) {
+  return (
+    <Box aria-hidden sx={{ width: 52, height: 52, flexShrink: 0, display: "grid", placeItems: "center", borderRadius: "50%", border: 4, borderColor: "primary.main",
+      typography: "h2", fontSize: "1.15rem" }}>{keyName(k).split(" ")[0]}{k.minor ? "m" : ""}</Box>
+  );
+}
+
+const STEPS = isPhone
+  ? [["On your computer", "Add a recording to OpenChords and choose Save for phone."], ["Copy the file", `Put the ${EXTENSION} file anywhere on this phone.`], ["Load it here", "It stays in the app, so you can delete the copy."]]
+  : [["Add a recording", "Any MP3 or other audio file you have, up to 10 minutes long."], ["Play along", "Slow it down, loop the hard bars, and see what you hit and missed."], ["Take it with you", "Save the song for the OpenChords app on your phone."]];
+function FirstSteps() {
+  return (
+    <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0, mt: 5, display: "grid", gap: 3, gridTemplateColumns: { md: "repeat(3, 1fr)" } }}>
+      {STEPS.map(([title, text], i) => (
+        <Box component="li" key={title} sx={{ display: "flex", gap: 2 }}>
+          <Typography variant="h3" component="span" color="primary" sx={{ minWidth: 28 }}>{i + 1}</Typography>
+          <Box><Typography variant="h2">{title}</Typography><Typography color="textSecondary">{text}</Typography></Box>
+        </Box>
+      ))}
+    </Box>
+  );
+}
+
 function Row({ song, work, onDelete }: { song: Song; work: Work | null; onDelete: () => void }) {
   const c = song.chart;
   const body = (
-    <Box sx={{ p: 2, minWidth: 0 }}>
+    <Box sx={{ p: 2, minWidth: 0, display: "flex", alignItems: "center", gap: 2 }}>
+      {c && <KeyBadge k={c.key} />}
+      <Box sx={{ minWidth: 0, flex: 1 }}>
       <Typography variant="h2" component="h2" sx={{ overflowWrap: "anywhere" }}>{song.title}</Typography>
       {c && <Typography color="textSecondary" variant="body2">{keyName(c.key)}, {c.capo ? `capo ${c.capo}` : "no capo"}, {Math.round(c.bpm)} BPM</Typography>}
       {song.status === "failed" && <Typography color="error" variant="body2">{song.error}</Typography>}
@@ -65,6 +94,7 @@ function Row({ song, work, onDelete }: { song: Song; work: Work | null; onDelete
           {work && <LinearProgress variant={work.progress ? "determinate" : "indeterminate"} value={(work.progress ?? 0) * 100} sx={{ mt: 0.5 }} />}
         </Box>
       )}
+      </Box>
     </Box>
   );
   return (

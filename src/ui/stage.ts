@@ -4,8 +4,8 @@ import type { Chart } from "../analysis/chart";
 import { shapeName } from "../analysis/music";
 import { isGood, shapeFor, verdict, type Mode, type PlayEvent, type Setup } from "../audio/scoring";
 import type { TempoMap } from "../audio/timing";
+import { STAGE as C } from "./theme";
 
-const C = { ink: "#eef3ee", soft: "#93a49a", line: "#33413a", bar: "#5b6d63", block: "#294337", blockNow: "#1d6b4f", now: "#f2c14e", good: "#58d68d", bad: "#ff7b6e" };
 const FONT = "Roboto, system-ui, 'Segoe UI', sans-serif";
 
 export interface View {
@@ -22,7 +22,7 @@ export function drawStage(canvas: HTMLCanvasElement, v: View, now: number): void
   g.clearRect(0, 0, w, h);
   const pps = Math.max(130, Math.min(190, w / 6)) / v.rate, nowX = Math.round(w * 0.2), X = (t: number) => nowX + (t - now) * pps;
   const t0 = now - nowX / pps - 0.5, t1 = now + (w - nowX) / pps + 0.5, top = 62, bottom = h - 46;
-  if (v.loop) { g.fillStyle = "rgb(242 193 78 / .09)"; g.fillRect(X(v.loop.start), 0, (v.loop.end - v.loop.start) * pps, h); }
+  if (v.loop) { g.fillStyle = "rgb(255 184 77 / .1)"; g.fillRect(X(v.loop.start), 0, (v.loop.end - v.loop.start) * pps, h); }
 
   g.textBaseline = "middle";
   for (let b = Math.floor(v.map.timeToBeat(t0)); b <= Math.ceil(v.map.timeToBeat(t1)); b++) {
@@ -57,7 +57,7 @@ export function drawStage(canvas: HTMLCanvasElement, v: View, now: number): void
       g.font = `700 16px ${FONT}`; g.textAlign = "center";
       for (const n of e.frets) {
         const tw = g.measureText(String(n.fret)).width + 8;
-        g.fillStyle = "#17201c"; g.fillRect(x - tw / 2, Y(n.string) - 10, tw, 20);
+        g.fillStyle = C.back; g.fillRect(x - tw / 2, Y(n.string) - 10, tw, 20);
         g.fillStyle = colour(e); g.fillText(String(n.fret), x, Y(n.string) + 1);
       }
     } else {

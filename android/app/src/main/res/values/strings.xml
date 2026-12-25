@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Guitar Guide</string>
-    <string name="title_activity_main">Guitar Guide</string>
+    <string name="app_name">OpenChords</string>
+    <string name="title_activity_main">OpenChords</string>
 </resources>

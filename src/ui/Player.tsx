@@ -20,6 +20,7 @@ import { keepAwake } from "../native";
 import type { Song } from "../store";
 import { ChordBox } from "./ChordBox";
 import { drawStage } from "./stage";
+import { STAGE } from "./theme";
 
 interface Settings {
   mode: Mode; rate: number; capo: number; keepShapes: boolean; click: boolean; countIn: boolean;
@@ -208,14 +209,18 @@ export function Player({ song, silenced }: { song: Song; silenced: boolean }) {
       {error && <Alert severity="error">{error}</Alert>}
 
       <Box>
-        <Typography><strong>Original key: {keyName(chart.key)}</strong></Typography>
-        <Typography color="textSecondary">
-          {chart.capo ? `Most likely played with a capo on fret ${chart.capo}, using ${shapesKey} shapes.` : "Most likely played without a capo."}{" "}
-          {Math.round(chart.bpm)} BPM, {chart.beatsPerBar}/4{chart.subdivision === 3 ? " with a triplet feel" : ""}.
+        <Box component="dl" sx={{ m: 0, display: "grid", gridTemplateColumns: "1.25fr 1fr 1fr 1fr", columnGap: { xs: 1.5, sm: 4 }, maxWidth: 640 }}>
+          <Fact name="Original key" value={keyName(chart.key)} />
+          <Fact name="Capo" value={chart.capo ? `Fret ${chart.capo}` : "None"} />
+          <Fact name="Tempo" value={`${Math.round(chart.bpm)} BPM`} />
+          <Fact name="Feel" value={`${chart.beatsPerBar}/4${chart.subdivision === 3 ? " triplet" : ""}`} />
+        </Box>
+        <Typography variant="body2" color="textSecondary" sx={{ mt: 1 }}>
+          Most likely played {chart.capo ? `with a capo on fret ${chart.capo}` : "without a capo"}, using {shapesKey} shapes.
         </Typography>
       </Box>
 
-      <Box sx={{ bgcolor: "#17201c", borderRadius: 1, overflow: "hidden", position: "relative" }}>
+      <Box sx={{ bgcolor: STAGE.back, borderRadius: 1, overflow: "hidden", position: "relative" }}>
         <canvas ref={canvas} aria-label="Scrolling chart" style={{ display: "block", width: "100%", height: "min(300px, 42vh)" }} />
         {!engine && !error && <LinearProgress sx={{ position: "absolute", inset: "auto 0 0" }} aria-label="Loading the jam track" />}
       </Box>
@@ -314,6 +319,14 @@ export function Player({ song, silenced }: { song: Song; silenced: boolean }) {
   );
 }
 
+function Fact({ name, value }: { name: string; value: string }) {
+  return (
+    <Box sx={{ minWidth: 0, display: "flex", flexDirection: "column" }}>
+      <Typography component="dt" variant="caption" color="textSecondary" noWrap>{name}</Typography>
+      <Typography component="dd" variant="h2" sx={{ m: 0, lineHeight: 1.25 }}>{value}</Typography>
+    </Box>
+  );
+}
 function Toggle({ label, on, set }: { label: string; on: boolean; set: (v: boolean) => void }) {
   return <FormControlLabel label={label} control={<Switch checked={on} onChange={(_, v) => set(v)} />} />;
 }

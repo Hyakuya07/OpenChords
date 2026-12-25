@@ -14,10 +14,15 @@ test("a song survives the trip to the phone unchanged", async () => {
   }
 });
 
+test("songs saved under the app's first name still load", async () => {
+  const old = new Blob(["GTRGUIDE", pack(song, files).slice(8)]);
+  expect((await unpack(old)).song.id).toBe(song.id);
+});
+
 test("other files, partial copies and other versions are refused", async () => {
   const whole = pack(song, files);
-  await expect(unpack(new Blob(["ID3 some mp3 data"]))).rejects.toThrow("not a Guitar Guide song");
-  await expect(unpack(new Blob([]))).rejects.toThrow("not a Guitar Guide song");
+  await expect(unpack(new Blob(["ID3 some mp3 data"]))).rejects.toThrow("not an OpenChords song");
+  await expect(unpack(new Blob([]))).rejects.toThrow("not an OpenChords song");
   for (const n of [9, 40, whole.size - 1]) await expect(unpack(whole.slice(0, n))).rejects.toThrow("incomplete");
   await expect(unpack(pack({ ...song, id: "../../x" }, files))).rejects.toThrow("incomplete");
   await expect(unpack(pack({ ...song, chart: { version: 3 } } as unknown as Song, files))).rejects.toThrow("different version");

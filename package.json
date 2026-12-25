@@ -1,5 +1,5 @@
 {
-  "name": "guitar-guide",
+  "name": "openchords",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -16,6 +16,7 @@
     "@capacitor/core": "^7.6.11",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.0",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",
     "onnxruntime-web": "^1.31.1",

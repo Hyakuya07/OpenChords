@@ -5,4 +5,4 @@ dist/
 public/models/htdemucs_6s.onnx
 # Derived from copyrighted recordings
 tests/reference/
-*.guitarguide
+*.openchords

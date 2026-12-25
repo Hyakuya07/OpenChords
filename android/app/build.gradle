@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace "app.guitarguide"
+    namespace "app.openchords"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "app.guitarguide"
+        applicationId "app.openchords"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

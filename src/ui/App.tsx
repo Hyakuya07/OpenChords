@@ -4,6 +4,7 @@ import Tune from "@mui/icons-material/GraphicEq";
 import { Alert, AppBar, Box, Button, Container, CssBaseline, IconButton, Snackbar, ThemeProvider, Toolbar, Typography } from "@mui/material";
 import { clearError, useLibrary } from "../library";
 import { Library } from "./Library";
+import { Logo } from "./Logo";
 import { Player } from "./Player";
 import { Tuner } from "./Tuner";
 import { theme } from "./theme";
@@ -21,7 +22,7 @@ export function App() {
   }, []);
   useEffect(() => {
     // Android's back button: true if there was something to close here.
-    Object.assign(window, { ggBack: () => {
+    Object.assign(window, { openChordsBack: () => {
       const open = [...document.querySelectorAll(".MuiModal-root")].pop();
       if (open) (open.contains(document.activeElement) ? document.activeElement! : open).dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       else if (route()) location.hash = "";
@@ -37,7 +38,7 @@ export function App() {
         sx={{ borderBottom: 1, borderColor: "divider", bgcolor: "background.paper", pt: "env(safe-area-inset-top)" }}>
         <Toolbar>
           {song && <IconButton edge="start" aria-label="All songs" onClick={() => { location.hash = ""; }} sx={{ mr: 1 }}><ArrowBack /></IconButton>}
-          <Typography variant="h1" noWrap sx={{ flex: 1, fontSize: "1.2rem" }}>{song ? song.title : "Guitar Guide"}</Typography>
+          {song ? <Typography variant="h1" noWrap sx={{ flex: 1, fontSize: "1.25rem" }}>{song.title}</Typography> : <Logo />}
           <Button startIcon={<Tune />} onClick={() => setTuner(true)}>Tuner</Button>
         </Toolbar>
       </AppBar>

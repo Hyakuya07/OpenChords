@@ -17,6 +17,7 @@ export interface Song {
 export type FileKind = "source" | "guitar" | "bass" | "drums" | "posteriors";
 
 const open = new Promise<IDBDatabase>((resolve, reject) => {
+  // The app's first name. Changing it would hide everyone's songs.
   const r = indexedDB.open("guitar-guide", 1);
   r.onupgradeneeded = () => {
     r.result.createObjectStore("songs", { keyPath: "id" });

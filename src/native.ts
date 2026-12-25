@@ -1,7 +1,7 @@
-// The Android side: see android/app/src/main/java/app/guitarguide.
+// The Android side: see android/app/src/main/java/app/openchords.
 import { Capacitor, registerPlugin } from "@capacitor/core";
 
-const native = registerPlugin<{ keepAwake(o: { on: boolean }): Promise<void> }>("GuitarGuide");
+const native = registerPlugin<{ keepAwake(o: { on: boolean }): Promise<void> }>("OpenChords");
 
 /** The phone only plays songs; working them out happens on a computer. */
 export const isPhone = Capacitor.isNativePlatform() || (!!import.meta.env.VITE_E2E && new URLSearchParams(location.search).has("phone"));

@@ -1,6 +1,8 @@
-# Guitar Guide
+<img src="public/icon.svg" alt="" width="96">
 
-Learn a song from its recording. Guitar Guide works out the chords, strumming and
+# OpenChords
+
+Learn a song from its recording. OpenChords works out the chords, strumming and
 tab, turns the song into a jam track you can slow down, and listens to you play:
 green for right, red for rushed, late, missed or wrong.
 
@@ -32,8 +34,8 @@ nvm install 24
 ### 2. Get the code
 
 ```sh
-git clone <this repository's URL> GuitarGuide
-cd GuitarGuide
+git clone https://github.com/Hyakuya07/OpenChords.git
+cd OpenChords
 npm ci
 ```
 
@@ -55,14 +57,14 @@ To only play songs on a phone, you also need the APK: see
 1. Choose **Add songs** and pick your recordings (up to 10 minutes each). A draft
    chart is ready in seconds; separating the guitar takes a few minutes more.
 2. Choose **Save for phone** on each finished song. Your browser downloads one
-   `.guitarguide` file, about 16 MB per minute of music.
+   `.openchords` file, about 16 MB per minute of music.
 
 You can also play the songs right there in the browser.
 
 ## Play on your phone
 
-1. Install `GuitarGuide.apk` (Android 8 or newer).
-2. Copy the `.guitarguide` files to the phone, for example over USB into
+1. Install `OpenChords.apk` (Android 8 or newer).
+2. Copy the `.openchords` files to the phone, for example over USB into
    *Downloads*.
 3. In the app, choose **Load songs** and select them. The app keeps its own copy,
    so you can delete the files afterwards.
@@ -96,14 +98,14 @@ latest/bin/sdkmanager "platforms;android-35" "build-tools;34.0.0" "platform-tool
 
 ### 3. Build
 
-From the `GuitarGuide` folder:
+From the `OpenChords` folder:
 
 ```sh
 export ANDROID_HOME=~/Android/Sdk      # on macOS: ~/Library/Android/sdk
 npm run apk
 ```
 
-This writes `GuitarGuide.apk`. It is debug-signed: fine for installing yourself,
+This writes `OpenChords.apk`. It is debug-signed: fine for installing yourself,
 not for an app store. A build from another computer has a different signature, so
 Android makes you uninstall the old app first, which deletes its songs.
 
@@ -146,7 +148,8 @@ files are not in the repository.
 ## Licence
 
 MIT: see [LICENSE](LICENSE). The code and models of others included here are
-listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md). Headings use
+[Bricolage Grotesque](https://github.com/ateliertriay/bricolage) (OFL 1.1).
 
 The separation model is [HT-Demucs](https://github.com/facebookresearch/demucs),
 downloaded during setup and not included here. Its code is MIT, but its weights
